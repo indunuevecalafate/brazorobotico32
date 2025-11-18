@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyecto de Brazo Mecánico Robótico - Sistema de Control Automático de Lazo Cerrado">
+    <title>Brazo Mecánico - Expo Técnica 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #22d3ee;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: white;
+        }
+
+        /* PAGES */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* COMPONENTS */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6);
+            border-radius: 2rem;
+            box-shadow: 0 10px 40px rgba(34, 211, 238, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, #fbbf24, #f97316);
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-top: 1rem;
+            box-shadow: 0 5px 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-small {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: default;
+        }
+
+        .card-small:hover {
+            transform: scale(1.05);
+        }
+
+        .card-small:nth-child(2) {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+        }
+
+        .card-small:nth-child(3) {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+        }
+
+        .card-small:nth-child(4) {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .card-small:nth-child(5) {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-text {
+            color: #e0e7ff;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border: none;
+            border-radius: 9999px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+            margin-top: 2rem;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.5);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: scale(1.02);
+        }
+
+        .step-card:nth-child(2) {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+        }
+
+        .step-card:nth-child(3) {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+        }
+
+        .step-card:nth-child(4) {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .diagram-box {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 250px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .diagram-box:nth-child(odd) {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .diagram-box:nth-child(even) {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+        }
+
+        .diagram-arrow {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            color: #e5e7eb;
+        }
+
+        .checkmark {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .mini-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 2px solid;
+            font-weight: 600;
+        }
+
+        .mini-badge:nth-child(1) {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: #22d3ee;
+            color: #a5f3fc;
+        }
+
+        .mini-badge:nth-child(2) {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: #c084fc;
+            color: #e9d5ff;
+        }
+
+        .mini-badge:nth-child(3) {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: #f472b6;
+            color: #fce7f3;
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .component-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .component-title {
+            font-weight: bold;
+            color: #22d3ee;
+            margin-bottom: 0.5rem;
+        }
+
+        .component-text {
+            font-size: 0.9rem;
+            color: #c7d2fe;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            color: #9ca3af;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-icon {
+                font-size: 3rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram-box {
+                min-width: auto;
+                width: 100%;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span>🤖</span>
+                <span>Brazo Mecánico</span>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="inicio">
+                    <span>🏠</span>
+                    <span class="btn-text">Inicio</span>
+                </button>
+                <button class="nav-btn" data-page="proyecto">
+                    <span>ℹ️</span>
+                    <span class="btn-text">Proyecto</span>
+                </button>
+                <button class="nav-btn" data-page="funcionamiento">
+                    <span>⚙️</span>
+                    <span class="btn-text">Funcionamiento</span>
+                </button>
+                <button class="nav-btn" data-page="componentes">
+                    <span>🔧</span>
+                    <span class="btn-text">Componentes</span>
+                </button>
+                <button class="nav-btn" data-page="conclusion">
+                    <span>📖</span>
+                    <span class="btn-text">Conclusión</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- PÁGINA 1: INICIO -->
+        <section id="inicio" class="page active">
+            <div class="hero">
+                <div class="hero-icon">🤖</div>
+                <h1>Brazo Mecánico Robótico</h1>
+                <div class="badge">Expo Técnica 2025</div>
+            </div>
+
+            <div class="card">
+                <h2>👥 Integrantes del Trabajo</h2>
+                <div class="card-grid">
+                    <div class="card-small">
+                        <strong>Santiago Nievas</strong>
+                    </div>
+                    <div class="card-small">
+                        <strong>Valentino Nueñez</strong>
+                    </div>
+                    <div class="card-small">
+                        <strong>Manuel Peña</strong>
+                    </div>
+                    <div class="card-small">
+                        <strong>Ismael Peralta</strong>
+                    </div>
+                    <div class="card-small">
+                        <strong>Mateo Rodriguez</strong>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem; margin-top: 1rem;">
+                    <p class="info-text" style="margin-bottom: 0.5rem;"><strong>Carrera:</strong> Técnico en ACPI</p>
+                    <p class="info-text" style="margin-bottom: 0.5rem;"><strong>Año:</strong> Tercer Año</p>
+                    <p class="info-text"><strong>Institución:</strong> Escuela Industrial N° 9 "15 de Noviembre"</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>📋 Sobre el Proyecto</h3>
+                <p class="info-text">
+                    Sistema de control automático de lazo cerrado que utiliza sensores y actuadores 
+                    para detectar, agarrar y organizar objetos en una repisa de 6 posiciones. 
+                    Integra conocimientos de <strong>Programación</strong> y <strong>Tecnología de Control</strong>.
+                </p>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="cta-button" data-page="proyecto">
+                    Ver Proyecto Completo →
+                </button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 2: PROYECTO -->
+        <section id="proyecto" class="page">
+            <div class="card">
+                <h2>Sistema de Control Automático</h2>
+                <p class="info-text" style="text-align: center; margin-bottom: 2rem;">
+                    Un brazo robótico inteligente que detecta objetos y los organiza automáticamente 
+                    en una repisa de 6 posiciones usando sensores y Arduino.
+                </p>
+
+                <div class="badge-group">
+                    <div class="mini-badge">🤖 Lazo Cerrado</div>
+                    <div class="mini-badge">⚡ Automático</div>
+                    <div class="mini-badge">👁️ Con Sensores</div>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                <h2>¿Por Qué es de Lazo Cerrado?</h2>
+                
+                <div class="two-columns">
+                    <div>
+                        <h3>✅ Características</h3>
+                        <div class="list-item">
+                            <span class="checkmark">✓</span>
+                            <span>Tiene <strong>retroalimentación</strong> del sensor</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark">✓</span>
+                            <span>La salida depende de la entrada</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark">✓</span>
+                            <span>Se ajusta automáticamente</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark">✓</span>
+                            <span>No funciona sin detectar objeto</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>🤖 Sistema Automático</h3>
+                        <p class="info-text" style="margin-bottom: 1rem;">
+                            No requiere intervención humana constante. Una vez programado, 
+                            el Arduino controla todo el proceso de forma autónoma.
+                        </p>
+                        <p class="info-text">
+                            El operador solo supervisa y coloca objetos en el área de detección.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: FUNCIONAMIENTO -->
+        <section id="funcionamiento" class="page">
+            <h2>¿Cómo Funciona?</h2>
+
+            <div class="step-card">
+                <div class="step-icon">👁️</div>
+                <div>
+                    <h3>1. Detección</h3>
+                    <p>El sensor ultrasónico detecta un objeto en el área de inicio (5-10 cm)</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">⚙️</div>
+                <div>
+                    <h3>2. Agarre</h3>
+                    <p>Los servomotores mueven el brazo, lo elevan a 90° y la pinza agarra el objeto</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">⚡</div>
+                <div>
+                    <h3>3. Transporte</h3>
+                    <p>El motor paso a paso gira la base del brazo hacia la posición correcta de la repisa</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">✅</div>
+                <div>
+                    <h3>4. Guardado</h3>
+                    <p>Suelta el objeto en la repisa y vuelve a la posición inicial esperando el próximo</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Diagrama de Sistema</h2>
+                <div class="diagram">
+                    <div class="diagram-box">
+                        <strong>📥 ENTRADA</strong><br>
+                        <small>Objeto detectado</small>
+                    </div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-box">
+                        <strong>🧠 CONTROLADOR</strong><br>
+                        <small>Arduino + Código</small>
+                    </div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-box">
+                        <strong>⚙️ ACTUADORES</strong><br>
+                        <small>Servos + Motor paso a paso</small>
+                    </div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-box">
+                        <strong>🦾 PROCESO</strong><br>
+                        <small>Movimiento del brazo</small>
+                    </div>
+                    <div class="diagram-arrow">↓</div>
+                    <div class="diagram-box">
+                        <strong>📤 SALIDA</strong><br>
+                        <small>Objeto guardado en repisa</small>
+                    </div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-radius: 12px;">
+                        <strong>🔄 RETROALIMENTACIÓN</strong><br>
+                        <small>Sensor ultrasónico verifica</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: COMPONENTES -->
+        <section id="componentes" class="page">
+            <h2>Componentes del Sistema</h2>
+
+            <div class="two-columns">
+                <div class="card">
+                    <h3 style="color: #22d3ee; display: flex; align-items: center; gap: 0.5rem;">
+                        💻 Hardware
+                    </h3>
+                    <div class="list-item">→ Arduino UNO (cerebro del sistema)</div>
+                    <div class="list-item">→ 3 Servomotores (hombro, codo, pinza)</div>
+                    <div class="list-item">→ Motor Paso a Paso (base giratoria)</div>
+                    <div class="list-item">→ Sensor Ultrasónico HC-SR04</div>
+                    <div class="list-item">→ Driver ULN2003</div>
+                    <div class="list-item">→ Protoboard y cables</div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #a855f7; display: flex; align-items: center; gap: 0.5rem;">
+                        💾 Software
+                    </h3>
+                    <div class="list-item">→ Programación en Arduino IDE</div>
+                    <div class="list-item">→ Librerías: Servo.h y Stepper.h</div>
+                    <div class="list-item">→ Control PWM para servos</div>
+                    <div class="list-item">→ Sistema de ciclos (6 posiciones)</div>
+                    <div class="list-item">→ Retroalimentación por sensor</div>
+                </div>
+            </div>
+
+            <div class="card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                <h3 style="text-align: center; margin-bottom: 1.5rem;">Funcionamiento de los Componentes</h3>
+                
+                <div class="component-grid">
+                    <div class="component-box">
+                        <div class="component-title">🔄 Motor Paso a Paso</div>
+                        <div class="component-text">
+                            Arduino envía pulsos al driver ULN2003. Cada pulso gira el motor un "paso" exacto.
+                        </div>
+                    </div>
+
+                    <div class="component-box">
+                        <div class="component-title">⚙️ Servomotores</div>
+                        <div class="component-text">
+                            Arduino envía señal PWM. El ancho del pulso determina el ángulo exacto (0°-180°).
+                        </div>
+                    </div>
+
+                    <div class="component-box">
+                        <div class="component-title">📡 Sensor Ultrasónico</div>
+                        <div class="component-text">
+                            Envía pulso de sonido y mide el tiempo de retorno para calcular distancia.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 5: CONCLUSIÓN -->
+        <section id="conclusion" class="page">
+            <h2>Conclusión</h2>
+
+            <div class="card">
+                <p class="info-text" style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; text-align: center;">
+                    Este proyecto integra <strong style="color: #22d3ee;">Programación</strong> y 
+                    <strong style="color: #a855f7;">Tecnología de Control</strong>, aplicando teoría 
+                    de sistemas de control a un dispositivo real. Logramos crear un brazo robótico funcional 
+                    que demuestra cómo funcionan los sistemas automáticos de lazo cerrado en la industria moderna.
+                </p>
+
+                <div style="background: linear-gradient(135deg, #06b6d4, #3b82f6); border-radius: 1rem; padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">Aprendizajes Clave</h3>
+                    <div class="two-columns">
+                        <div class="list-item">
+                            <span class="checkmark" style="color: #86efac;">✓</span>
+                            <span>Sistemas de control automático</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark" style="color: #86efac;">✓</span>
+                            <span>Programación de microcontroladores</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark" style="color: #86efac;">✓</span>
+                            <span>Integración de sensores y actuadores</span>
+                        </div>
+                        <div class="list-item">
+                            <span class="checkmark" style="color: #86efac;">✓</span>
+                            <span>Retroalimentación en sistemas cerrados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="info-text" style="font-style: italic; text-align: center; font-size: 1.1rem; color: #a5f3fc;">
+                    "Es importante conocer los sistemas de control ya que con ese conocimiento podemos crear 
+                    maquinaria funcional y aplicar la teoría a proyectos reales."
+                </p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #a855f7, #ec4899); border-radius: 1rem; padding: 2rem;">
+                <h3 style="text-align: center; margin-bottom: 1rem;">Agradecimientos</h3>
+                <p class="info-text" style="text-align: center;">
+                    Este proyecto fue posible gracias al apoyo de nuestros docentes y la Escuela Industrial N° 9 
+                    "15 de Noviembre", que nos brindó los recursos y el espacio para desarrollar nuestras 
+                    habilidades técnicas.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p style="color: #d1d5db; font-weight: 600;">Escuela Industrial N° 9 "15 de Noviembre"</p>
+        <p>Departamento ACPI - El Calafate, Santa Cruz</p>
+        <p style="font-size: 0.875rem; margin-top: 1rem;">Expo Técnica 2025 - Brazo Mecánico Robótico</p>
+    </footer>
+
+    <script>
+        // Función para mostrar páginas
+        function showPage(pageId) {
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Mostrar la página seleccionada
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Actualizar botones activos
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Encontrar y activar el botón correspondiente
+            const activeButton = document.querySelector(`[data-page="${pageId}"]`);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            // Scroll suave al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event listeners para los botones de navegación
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegación principal
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Botón CTA
+            const ctaButton = document.querySelector('.cta-button');
+            if (ctaButton) {
+                ctaButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            }
+
+            // Prevenir zoom en doble tap en iOS
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+        });
+    </script>
+</body>
+</html>
